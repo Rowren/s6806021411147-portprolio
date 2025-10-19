@@ -1,0 +1,291 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #1e3c72;
+    --secondary: #2a5298;
+    --accent: #4f6db8;
+    --light: #f8fafc;
+    --dark: #333;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --info: #3b82f6;
+    --purple: #8b5cf6;
+}
+
+body {
+    font-family: 'Kanit', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+    background-size: cover;
+    background-position: center;
+}
+
+.avatar-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+}
+
+.avatar {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    border: 5px solid white;
+    overflow: hidden;
+    background-color: #e0e7ff;
+}
+
+.avatar img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+}
+
+h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+}
+
+.tagline {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+}
+
+/* Navigation Bar */
+.main-nav {
+    display: flex;
+    justify-content: center;
+    background-color: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    margin: 20px 0;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--primary);
+    padding: 10px 20px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.main-nav a:hover {
+    background-color: #e0e7ff;
+}
+
+.main-nav a.active {
+    background-color: var(--primary);
+    color: white;
+}
+
+
+/* Page Content */
+.page-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.section-title {
+    color: var(--primary);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e7ff;
+    display: flex;
+    align-items: center;
+}
+
+.section-title i {
+    margin-right: 10px;
+    font-size: 1.3rem;
+}
+
+.contact-item, .family-item {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.contact-item i, .family-item i {
+    margin-top: 5px;
+    margin-right: 12px;
+    color: var(--accent);
+    width: 20px;
+    text-align: center;
+}
+
+.email-list {
+    list-style-type: none;
+}
+
+.email-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #e2e8f0;
+    display: flex;
+    align-items: center;
+}
+.email-list li:last-child {
+    border-bottom: none;
+}
+
+.health-info {
+    background: #fff5f5;
+    border-left: 4px solid #fc8181;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.skill-list, .hobby-list {
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-list li, .hobby-item {
+    background: var(--light);
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.skill-list li i {
+    margin-right: 10px;
+    color: var(--success);
+}
+
+.activity-grid, .certificate-grid, .education-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.activity-card, .certificate-card, .education-card, .hobby-card {
+    background: var(--light);
+    border-radius: 10px;
+    padding: 20px;
+    border-left: 4px solid var(--accent);
+}
+.hobby-card h3 {
+    font-size: 1.2rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+.hobby-card h3 i {
+    margin-right: 8px;
+}
+
+.hobby-grid {
+    display: grid;
+    gap: 20px;
+}
+
+
+.education-card.current {
+    border-left-color: var(--purple);
+    background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+}
+
+.activity-title, .certificate-title, .education-title {
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.education-level {
+    font-weight: 500;
+    color: var(--secondary);
+    margin-bottom: 5px;
+}
+
+.education-gpa, .current-badge {
+    color: white;
+    padding: 3px 10px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-top: 10px;
+}
+.education-gpa { background: var(--info); }
+.current-badge { background: var(--purple); margin-left: 10px; }
+
+.certificate-image, .activity-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #e2e8f0;
+}
+.activity-image { height: 180px; }
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+    .main-nav {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    .page-content {
+        grid-template-columns: 1fr;
+    }
+    h1 { font-size: 2.2rem; }
+}
